@@ -1,0 +1,131 @@
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: transparent;
+  user-select: none;
+}
+[hidden] { display: none !important; }
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* 어떤 바탕화면 위에서도 잘 보이도록 얇은 그림자 */
+#play, #draw { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+#draw { touch-action: none; cursor: crosshair; }
+
+#dim { position: fixed; inset: 0; background: #154a6929; opacity: 0; transition: opacity .15s; pointer-events: none; }
+body.drawing #dim { opacity: 1; }
+body.drawing #draw { pointer-events: auto; }
+
+#from {
+  position: fixed; left: 0; top: 0; padding: 5px 6px 5px 12px; border-radius: 999px;
+  background: white; color: var(--blue); box-shadow: var(--float); border: 1px solid var(--line); font-weight: 600; white-space: nowrap;
+  pointer-events: none; opacity: 0; display: flex; align-items: center; gap: 8px;
+}
+#from.whisper { background: #f3ecff; border-color: #d9c8ff; color: #6a3fc1; }
+/* 받은 낙서 이름표 옆 리액션 버튼 */
+#reacts { display: flex; gap: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
+#reacts button { pointer-events: auto; width: 28px; height: 26px; border-radius: 8px; font-size: 16px; line-height: 1; padding: 0; transition: transform .1s, background .1s; }
+#reacts button:hover { background: var(--ice); transform: scale(1.18); }
+#reacts.sent button { opacity: .35; pointer-events: none; }
+#reacts.sent button.picked { opacity: 1; transform: scale(1.25); }
+body.no-reacts #reacts { display: none; }
+#from:not(.on) #reacts button { pointer-events: none; }
+
+/* 친구가 보낸 리액션이 아래에서 둥둥 떠올라요 */
+#reactsIn { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.bubble {
+  position: absolute; bottom: -60px; display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px 6px 8px; border-radius: 999px; background: white; box-shadow: var(--float); border: 1px solid var(--line);
+  font-weight: 600; color: var(--blue); white-space: nowrap; animation: floatUp 3.2s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.bubble b { font-size: 30px; line-height: 1; }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(.6); opacity: 0; }
+  12% { opacity: 1; transform: translateY(-120px) scale(1.05); }
+  70% { opacity: 1; }
+  100% { transform: translateY(-46vh) translateX(var(--drift)) scale(1); opacity: 0; }
+}
+
+/* 받는 사람 고르기 (귓속말) */
+#roomWrap select, #toWrap select {
+  height: 34px; border-radius: 11px; border: 1px solid var(--line); background: white; color: var(--ink);
+  font: inherit; font-weight: 600; padding: 0 8px; max-width: 150px; cursor: pointer;
+}
+#roomWrap select { max-width: 130px; color: var(--blue); }
+#toWrap select.whisper { background: #f3ecff; border-color: #d9c8ff; color: #6a3fc1; }
+
+#bar { max-width: calc(100vw - 32px);
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%);
+  display: none; align-items: center; gap: 5px; padding: 8px 9px;
+  background: #fff; border: 1px solid var(--line); border-radius: 19px; box-shadow: var(--float);
+}
+body.drawing #bar { display: flex; }
+.sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+
+#colors { display: flex; gap: 4px; }
+.sw { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+.sw[aria-pressed=true] { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15), 0 0 0 2px #fff, 0 0 0 3px var(--sky); }
+
+.ib { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; }
+.ib:enabled:hover { background: var(--ice); }
+.ib svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#size i { display: block; border-radius: 50%; background: var(--ink); }
+
+.text { flex: none; white-space: nowrap; height: 34px; padding: 0 12px; border-radius: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.text:hover { background: var(--ice); }
+#msg {
+  position: fixed; left: 50%; bottom: 94px; transform: translateX(-50%);
+  padding: 6px 12px; border-radius: 11px; background: #fff; color: var(--error); font-weight: 600;
+  box-shadow: var(--float); white-space: nowrap;
+}
+#msg:empty { display: none; }
+
+/* 받은 사진 */
+#photoShow {
+  position: fixed; left: 0; top: 0; max-width: 70vw; max-height: 70vh; border-radius: 12px;
+  box-shadow: var(--float), 0 0 0 3px white; pointer-events: none; opacity: 0; display: none;
+}
+/* 보내기 전 사진 미리보기 */
+#photoEdit { position: fixed; inset: 0 0 96px; display: none; align-items: center; justify-content: center; pointer-events: none; }
+body.has-photo #photoEdit { display: flex; }
+body.has-photo #draw { cursor: default; }
+#photoPreview { max-width: 70vw; max-height: 70vh; border-radius: 12px; box-shadow: var(--float), 0 0 0 3px white; }
+body.dragging #dim { background: #36aff138; }
+
+/* 다른 색 고르기 버튼: 지금 고른 색이 기본 색이 아니면 그 색으로 채워져요 */
+.sw.more { background: conic-gradient(#ff3b30, #ffcc00, #34c759, #0a84ff, #af52de, #ff3b30); position: relative; }
+.sw.more.custom::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--custom); box-shadow: 0 0 0 1.5px #fff; }
+
+/* 색 고르기 창 (포토샵식: 네모 + 세로 색상 막대) */
+#picker {
+  position: fixed; left: 50%; bottom: 94px; transform: translateX(-50%);
+  display: none; flex-direction: column; gap: 10px; padding: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 19px; box-shadow: var(--float);
+}
+body.drawing.picking #picker { display: flex; }
+.pk-main { display: flex; gap: 10px; }
+#sv { width: 200px; height: 200px; border-radius: 8px; cursor: crosshair; touch-action: none; }
+#hue { width: 18px; height: 200px; border-radius: 6px; cursor: ns-resize; touch-action: none; }
+#picker canvas { position: static; pointer-events: auto; }
+.pk-row { display: flex; align-items: center; gap: 8px; }
+#pkSw { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); flex: none; }
+#pkHex {
+  width: 100%; min-width: 0; height: 28px; box-sizing: border-box; padding: 0 8px; border-radius: 8px;
+  font: 13px ui-monospace, Menlo, Consolas, monospace; text-transform: uppercase;
+}
+kbd { font-size: 11px; line-height: 1; }
+#cancel { color: var(--muted); }
+#bar .ib { color: var(--blue); }
+#more[aria-expanded=true] { outline: 2px solid var(--sky); outline-offset: 2px; }
+/* 최근 쓴 색 줄: 편집 버튼으로 지우기·순서 바꾸기·색 바꾸기·추가 */
+#recent { display: flex; flex-wrap: wrap; gap: 6px; min-height: 22px; width: 228px; touch-action: none; }
+#recent .pal { position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+#picker.pal-editing #recent .pal { cursor: grab; }
+#recent .pal.sel { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15), 0 0 0 2px #fff, 0 0 0 4px var(--sky); }
+#recent .x {
+  position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ink); color: #fff; font-size: 10px; line-height: 14px; text-align: center; cursor: pointer;
+}
+#recent .add { width: 22px; height: 22px; border-radius: 50%; border: 1.5px dashed var(--line); color: var(--muted); font-size: 14px; line-height: 1; padding: 0; }
+#recent .add:hover { border-color: var(--sky); color: var(--blue); }
+.pal-btn { flex: none; height: 28px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--blue); }
+.pal-btn:hover, .pal-btn[aria-pressed=true] { background: var(--ice); }
+#palHint { display: none; margin: -2px 0 0; font-size: 11px; color: var(--muted); }
+#picker.pal-editing #palHint { display: block; }

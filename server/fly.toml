@@ -1,0 +1,22 @@
+# 배포할 때 app 이름은 Fly.io 전체에서 겹치지 않는 이름으로 바꿔주세요.
+app = "mist-relay-gtsy3"
+primary_region = "nrt"   # 도쿄 (한국에서 가장 가까운 지역)
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # 방 정보를 서버 메모리에 두기 때문에 서버는 항상 한 대만 켜 두어요
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 500
+    hard_limit = 1000
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

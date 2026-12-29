@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<title>지난 낙서</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="history.css">
+</head>
+<body>
+<header>
+  <h1>지난 낙서</h1>
+  <button id="reload" type="button" class="ghost">새로 고침</button>
+</header>
+<nav id="tabs" aria-label="방 고르기" hidden></nav>
+<p class="hint">누르면 화면에 다시 그려져요 · 방마다 최근 3개, 7일까지 · 귓속말은 남지 않아요</p>
+<main id="grid" aria-live="polite"></main>
+<script src="history.js"></script>
+</body>
+</html>

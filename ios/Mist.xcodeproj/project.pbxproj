@@ -1,0 +1,464 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03001B7EE550856326DCF8FC /* Doodle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88851DB6E5E8D46F710195C4 /* Doodle.swift */; };
+		3408F2439BF468AC59B37747 /* MistWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59AF3D44CA98BC5343701AFF /* MistWidget.swift */; };
+		5CBFB9F10BF143B5DE8A50A4 /* MistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546116BB940FD06067FBEF11 /* MistApp.swift */; };
+		A51715AF1DC7DE707E839394 /* Doodle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88851DB6E5E8D46F710195C4 /* Doodle.swift */; };
+		BF7390A83366F0BEE70AC6DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 03F873A71F8178EF0A8DBBF1 /* Assets.xcassets */; };
+		C023F51F84108C6D982B4A4F /* RoomIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA994F2724A9E7D46A995092 /* RoomIntent.swift */; };
+		E53E71C73BC79E0624094AF2 /* RoomIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA994F2724A9E7D46A995092 /* RoomIntent.swift */; };
+		EBB2C09FAD5B4C2555A9F29B /* MistWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DC1560BE0438F473180D6BC4 /* MistWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6D34E3B8D10A8DC3FA67EE6E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 32804EE682870DE14D88A80E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 891D1850BA075B1D99DA61AB;
+			remoteInfo = MistWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EC1E8B80A39C4F7EA9921D7F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EBB2C09FAD5B4C2555A9F29B /* MistWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03F873A71F8178EF0A8DBBF1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		14543BB3F481486D9934791F /* Mist.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Mist.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		546116BB940FD06067FBEF11 /* MistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistApp.swift; sourceTree = "<group>"; };
+		59AF3D44CA98BC5343701AFF /* MistWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistWidget.swift; sourceTree = "<group>"; };
+		88851DB6E5E8D46F710195C4 /* Doodle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Doodle.swift; sourceTree = "<group>"; };
+		CA994F2724A9E7D46A995092 /* RoomIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomIntent.swift; sourceTree = "<group>"; };
+		DAA886C814237EA49CA14974 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DC1560BE0438F473180D6BC4 /* MistWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MistWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		411642A44A680D1E20778481 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				DAA886C814237EA49CA14974 /* Info.plist */,
+				59AF3D44CA98BC5343701AFF /* MistWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		4C3ED548631057307B0ABE5E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				03F873A71F8178EF0A8DBBF1 /* Assets.xcassets */,
+				546116BB940FD06067FBEF11 /* MistApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5CDA2104448767F7FFDF6C2C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				88851DB6E5E8D46F710195C4 /* Doodle.swift */,
+				CA994F2724A9E7D46A995092 /* RoomIntent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		8EDC66D5CD4DA9695A7C8D80 = {
+			isa = PBXGroup;
+			children = (
+				4C3ED548631057307B0ABE5E /* App */,
+				5CDA2104448767F7FFDF6C2C /* Shared */,
+				411642A44A680D1E20778481 /* Widget */,
+				AA8F3B55435D4AF99A45FA75 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA8F3B55435D4AF99A45FA75 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				14543BB3F481486D9934791F /* Mist.app */,
+				DC1560BE0438F473180D6BC4 /* MistWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		891D1850BA075B1D99DA61AB /* MistWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 536CDBA3017AB36ADAB22C48 /* Build configuration list for PBXNativeTarget "MistWidget" */;
+			buildPhases = (
+				66845574ED6AE7535FA4811C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MistWidget;
+			packageProductDependencies = (
+			);
+			productName = MistWidget;
+			productReference = DC1560BE0438F473180D6BC4 /* MistWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F1032BE266ED39F4BA2D9FB7 /* Mist */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 485CC824ACEBDFFEE0B7C2AC /* Build configuration list for PBXNativeTarget "Mist" */;
+			buildPhases = (
+				4F55794147912EDCCBF55A0E /* Sources */,
+				84AA30223888DD0C957F0E8F /* Resources */,
+				EC1E8B80A39C4F7EA9921D7F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D8EF932CAD3FF985623948BB /* PBXTargetDependency */,
+			);
+			name = Mist;
+			packageProductDependencies = (
+			);
+			productName = Mist;
+			productReference = 14543BB3F481486D9934791F /* Mist.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		32804EE682870DE14D88A80E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					891D1850BA075B1D99DA61AB = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F1032BE266ED39F4BA2D9FB7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 359CAD3652C9B1EB3565DCE8 /* Build configuration list for PBXProject "Mist" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8EDC66D5CD4DA9695A7C8D80;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AA8F3B55435D4AF99A45FA75 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1032BE266ED39F4BA2D9FB7 /* Mist */,
+				891D1850BA075B1D99DA61AB /* MistWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		84AA30223888DD0C957F0E8F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BF7390A83366F0BEE70AC6DE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4F55794147912EDCCBF55A0E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03001B7EE550856326DCF8FC /* Doodle.swift in Sources */,
+				5CBFB9F10BF143B5DE8A50A4 /* MistApp.swift in Sources */,
+				C023F51F84108C6D982B4A4F /* RoomIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		66845574ED6AE7535FA4811C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A51715AF1DC7DE707E839394 /* Doodle.swift in Sources */,
+				3408F2439BF468AC59B37747 /* MistWidget.swift in Sources */,
+				E53E71C73BC79E0624094AF2 /* RoomIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D8EF932CAD3FF985623948BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 891D1850BA075B1D99DA61AB /* MistWidget */;
+			targetProxy = 6D34E3B8D10A8DC3FA67EE6E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06FC63DC4CC5A3A0CCB56D56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = mist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.n.mist.ios.widget;
+				PRODUCT_NAME = MistWidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		2265E92040258E0905D9C581 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = mist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "친구에게 보낼 사진을 찍을 때 써요";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "친구에게 보낼 사진을 고를 때 써요";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.n.mist.ios;
+				PRODUCT_NAME = mist;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4F5828750872B0DCC7907C83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = mist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.n.mist.ios.widget;
+				PRODUCT_NAME = MistWidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7E9F1B3970C11D8CB44E8640 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = mist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "친구에게 보낼 사진을 찍을 때 써요";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "친구에게 보낼 사진을 고를 때 써요";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = studio.n.mist.ios;
+				PRODUCT_NAME = mist;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A61032FB9D387868833230AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AE3B16E6DB1F55EA87C9CDC2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		359CAD3652C9B1EB3565DCE8 /* Build configuration list for PBXProject "Mist" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A61032FB9D387868833230AE /* Debug */,
+				AE3B16E6DB1F55EA87C9CDC2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		485CC824ACEBDFFEE0B7C2AC /* Build configuration list for PBXNativeTarget "Mist" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2265E92040258E0905D9C581 /* Debug */,
+				7E9F1B3970C11D8CB44E8640 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		536CDBA3017AB36ADAB22C48 /* Build configuration list for PBXNativeTarget "MistWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F5828750872B0DCC7907C83 /* Debug */,
+				06FC63DC4CC5A3A0CCB56D56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 32804EE682870DE14D88A80E /* Project object */;
+}

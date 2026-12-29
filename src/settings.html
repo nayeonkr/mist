@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>mist 설정</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<form id="form">
+  <h1><img src="mist.png" alt="mist"></h1>
+  <p class="lead">같은 방 친구들 화면에 낙서를 보내요.</p>
+
+  <label for="name">내 이름</label>
+  <input id="name" placeholder="친구에게 보일 이름" maxlength="20" autocomplete="off" required>
+
+  <p class="label">내 방 <small id="count"></small></p>
+  <ul id="rooms" aria-label="들어가 있는 방"></ul>
+
+  <div id="addBox">
+    <div class="row">
+      <input id="room" placeholder="방 코드 (영문·숫자 6~12자)" maxlength="12" autocomplete="off" spellcheck="false" aria-label="추가할 방 코드">
+      <button id="gen" type="button" class="ghost">새 코드</button>
+    </div>
+    <div class="row">
+      <input id="label" placeholder="방 이름 (예: 가족방, 안 써도 돼요)" maxlength="12" autocomplete="off" aria-label="추가할 방 이름">
+      <button id="add" type="button" class="ghost">방 추가</button>
+    </div>
+  </div>
+  <p class="hint">새 방을 만들려면 <b>새 코드</b>를 눌러 친구에게 공유하세요.<br>코드를 아는 사람은 누구나 참여할 수 있어요. 들어간 방 전부에서 낙서가 와요.</p>
+
+  <p id="err" class="err" role="alert"></p>
+  <button id="save" type="submit" class="primary">저장</button>
+  <p class="hint center">그리기 단축키 <kbd id="key"></kbd></p>
+</form>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<title>mist</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="dim"></div>
+<canvas id="play"></canvas>
+<canvas id="draw"></canvas>
+<img id="photoShow" alt="">
+<div id="photoEdit"><img id="photoPreview" alt=""></div>
+<div id="from"><span id="fromName"></span><span id="reacts" aria-label="리액션 보내기"><button data-e="❤️">❤️</button><button data-e="😂">😂</button><button data-e="👍">👍</button><button data-e="😮">😮</button></span></div>
+<div id="reactsIn" aria-live="polite"></div>
+
+<div id="bar" role="toolbar" aria-label="낙서 도구">
+  <div id="colors"></div>
+  <button id="more" class="sw more" title="다른 색 고르기" aria-label="다른 색 고르기" aria-expanded="false"></button>
+  <span class="sep"></span>
+  <button id="size" class="ib" title="펜 굵기"><i></i></button>
+  <button id="undo" class="ib" title="되돌리기">
+    <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+  </button>
+  <button id="wipe" class="ib" title="전부 지우기">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+  </button>
+  <button id="photo" class="ib" title="사진 보내기 (붙여넣기·끌어다 놓기도 돼요)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+  </button>
+  <span class="sep"></span>
+  <label id="roomWrap" title="보낼 방"><select id="roomSel" aria-label="보낼 방"></select></label>
+  <label id="toWrap" title="받는 사람 (귓속말)"><select id="to" aria-label="받는 사람"><option value="">모두에게</option></select></label>
+  <button id="cancel" class="text">취소 <kbd>Esc</kbd></button>
+  <button id="sendBtn" class="text primary">보내기 <kbd id="sendKey"></kbd></button>
+</div>
+<div id="picker" role="dialog" aria-label="색 고르기">
+  <div class="pk-main">
+    <canvas id="sv" aria-label="밝기와 진하기"></canvas>
+    <canvas id="hue" aria-label="색상"></canvas>
+  </div>
+  <div class="pk-row">
+    <span id="pkSw"></span>
+    <input id="pkHex" maxlength="7" spellcheck="false" aria-label="색 코드">
+    <button id="palEdit" class="pal-btn" aria-pressed="false" title="아래 색 줄 편집">편집</button>
+  </div>
+  <div id="recent" aria-label="최근 쓴 색"></div>
+  <p id="palHint">누르면 그 색을 바꿀 수 있어요 · 끌어서 순서 바꾸기 · ×로 지우기</p>
+</div>
+<div id="msg" role="status"></div>
+
+<script src="overlay.js"></script>
+</body>
+</html>

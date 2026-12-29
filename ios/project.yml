@@ -1,0 +1,53 @@
+name: Mist
+options:
+  bundleIdPrefix: studio.n.mist
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Mist:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.n.mist.ios
+        PRODUCT_NAME: mist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: mist
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: 친구에게 보낼 사진을 고를 때 써요
+        INFOPLIST_KEY_NSCameraUsageDescription: 친구에게 보낼 사진을 찍을 때 써요
+    dependencies:
+      - target: MistWidget
+  MistWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.n.mist.ios.widget
+        PRODUCT_NAME: MistWidget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: mist
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: mist
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

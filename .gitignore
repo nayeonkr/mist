@@ -1,0 +1,26 @@
+# 설치한 패키지와 빌드 결과
+node_modules/
+dist/
+ios/build/
+.previous-build.*/
+
+# 예전 버전 보관 파일
+doodle-widget.zip
+
+# 비밀값
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+
+# Xcode 개인 설정
+xcuserdata/
+*.xcuserstate
+
+# 기타
+.DS_Store
+*.log
